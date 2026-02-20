@@ -3,22 +3,25 @@
     --dark: #202223;
     --light: #f6f6f7;
     --white: #ffffff;
+    --grey: #6d7175;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     margin: 0;
     line-height: 1.6;
     color: var(--dark);
     background-color: var(--white);
 }
 
+/* Navigation */
 header {
     background: var(--dark);
     color: var(--white);
     padding: 1rem 5%;
     position: sticky;
     top: 0;
+    z-index: 100;
 }
 
 nav {
@@ -30,20 +33,15 @@ nav {
 nav ul {
     display: flex;
     list-style: none;
+    margin: 0;
 }
 
-nav ul li {
-    margin-left: 20px;
-}
+nav ul li { margin-left: 20px; }
+nav a { color: white; text-decoration: none; font-size: 0.9rem; }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-}
-
+/* Hero */
 #hero {
-    height: 60vh;
+    height: 50vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -53,32 +51,78 @@ nav a {
     padding: 0 20px;
 }
 
-.btn {
-    background: var(--primary);
-    color: white;
-    padding: 10px 25px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 20px;
+.subtext { color: var(--grey); max-width: 600px; }
+
+/* Logic Lab (Code Block) */
+#logic-lab { padding: 60px 5%; background: #f9fafb; text-align: center; }
+
+.code-container {
+    background: #282c34;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: left;
 }
 
-.skill-grid {
+.code-header { background: #21252b; padding: 10px 15px; display: flex; align-items: center; }
+.dot { height: 12px; width: 12px; border-radius: 50%; margin-right: 8px; }
+.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+.file-name { color: #abb2bf; font-size: 0.8rem; margin-left: 10px; font-family: monospace; }
+pre { margin: 0; padding: 20px; color: #98c379; overflow-x: auto; }
+
+/* Project Cards */
+#projects { padding: 60px 5%; }
+.project-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    padding: 40px 5%;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
 }
 
-.skill-card {
-    background: var(--light);
-    padding: 20px;
-    text-align: center;
-    border-bottom: 3px solid var(--primary);
+.project-item {
+    position: relative;
+    background: var(--white);
+    border: 1px solid #e1e3e5;
+    padding: 35px 20px 20px;
+    border-radius: 12px;
 }
 
-footer {
-    text-align: center;
-    padding: 40px;
+.status-tag {
+    position: absolute;
+    top: -12px; left: 20px;
     background: var(--dark);
     color: white;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 4px;
 }
+
+.tag {
+    display: inline-block;
+    background: #e1f0ef;
+    color: var(--primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 5px;
+    margin-top: 10px;
+}
+
+/* Roadmap */
+#mern-journey { padding: 80px 5%; }
+.journey-container { max-width: 800px; margin: 0 auto; }
+.roadmap { position: relative; border-left: 3px solid #e1e3e5; padding-left: 30px; margin-left: 20px; }
+.step { position: relative; margin-bottom: 40px; }
+.step-icon {
+    position: absolute; left: -48px; top: 0;
+    width: 32px; height: 32px;
+    background: white; border: 3px solid #e1e3e5;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+}
+.step.active .step-icon { border-color: var(--primary); background: var(--primary); color: white; }
+.step.completed .step-icon { border-color: var(--primary); color: var(--primary); }
+
+footer { text-align: center; padding: 40px; background: var(--dark); color: white; }

@@ -11,10 +11,9 @@
         <nav>
             <div class="logo">DevPortfolio</div>
             <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#logic-lab">Liquid Logic</a></li>
+                <li><a href="#projects">Odin Projects</a></li>
+                <li><a href="#mern-journey">MERN Roadmap</a></li>
             </ul>
         </nav>
     </header>
@@ -22,31 +21,93 @@
     <section id="hero">
         <h1>Aspiring MERN Stack Developer</h1>
         <p>Currently mastering <strong>The Odin Project</strong> & specialized in Shopify ecosystem logic.</p>
-        <a href="#projects" class="btn">View My Work</a>
+        <p class="subtext">Experienced in collaborating with senior devs to bridge the gap between drafts and production-ready code.</p>
     </section>
 
-    <section id="skills">
-        <h2>Technical Toolkit</h2>
-        <div class="skill-grid">
-            <div class="skill-card">HTML5 & CSS3</div>
-            <div class="skill-card">JavaScript (ES6+)</div>
-            <div class="skill-card">Liquid Logic & Tagging</div>
-            <div class="skill-card">Git & GitHub</div>
+    <section id="logic-lab">
+        <h2>The Logic Lab</h2>
+        <p>Real-world Liquid snippets I use to solve Shopify store challenges:</p>
+        <div class="code-container">
+            <div class="code-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="file-name">shipping-logic.liquid</span>
+            </div>
+            <pre><code>
+{% if cart.total_price > 10000 %}
+  &lt;p&gt;High Priority Shipping: Confirmed on {{ "today" | dateFormat: 'ccc LLLL dd yyyy' }}&lt;/p&gt;
+{% elsif cart.total_price > 5000 %}
+  &lt;p&gt;Standard Shipping: Free Today Only!&lt;/p&gt;
+{% else %}
+  &lt;p&gt;Add more to unlock Free Shipping.&lt;/p&gt;
+{% endif %}
+            </code></pre>
         </div>
     </section>
 
     <section id="projects">
-        <h2>Featured Projects</h2>
+        <h2>Development Projects</h2>
         <div class="project-list">
+            
             <div class="project-item">
-                <h3>Shopify Logic Implementation</h3>
-                <p>Custom date formatting and conditional rendering using template logic.</p>
+                <div class="status-tag">In Progress</div>
+                <h3>Dynamic Admin Dashboard</h3>
+                <p>A complex layout study focusing on CSS Grid and Sidebar navigation. Currently refining responsive breakpoints and data visualization cards.</p>
+                <span class="tag">CSS Grid</span>
+                <span class="tag">UI/UX</span>
             </div>
+
+            <div class="project-item">
+                <div class="status-tag">The Odin Project</div>
+                <h3>JavaScript Logic Engine</h3>
+                <p>A functional calculator built with vanilla JS. Mastered event listeners and complex conditional logic—skills directly applicable to Shopify store functionality.</p>
+                <span class="tag">JavaScript</span>
+                <span class="tag">DOM</span>
             </div>
+
+            <div class="project-item">
+                <div class="status-tag">The Odin Project</div>
+                <h3>Interactive Grid Renderer</h3>
+                <p>An "Etch-a-Sketch" style application. Solved performance challenges when rendering high-frequency DOM updates across variable grids.</p>
+                <span class="tag">Algorithms</span>
+                <span class="tag">DOM Manipulation</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="mern-journey">
+        <div class="journey-container">
+            <h2>The Roadmap: MERN Stack</h2>
+            <div class="roadmap">
+                <div class="step completed">
+                    <div class="step-icon">✓</div>
+                    <div class="step-content">
+                        <h3>Foundations Mastery</h3>
+                        <p>HTML, CSS, and Git. Understanding the bridge between draft code and final enhancement.</p>
+                    </div>
+                </div>
+                <div class="step active">
+                    <div class="step-icon">⚡</div>
+                    <div class="step-content">
+                        <h3>JavaScript & React</h3>
+                        <p>Deep dive into Objects and ES6+. Preparing for full-stack integration.</p>
+                    </div>
+                </div>
+                <div class="step locked">
+                    <div class="step-icon">🔒</div>
+                    <div class="step-content">
+                        <h3>Node.js & Databases</h3>
+                        <p>Future Milestone: Building scalable APIs and NoSQL database management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 | Built with focus for HeyCarson</p>
+        <p>&copy; 2026 | Optimized for the HeyCarson Team</p>
     </footer>
 </body>
 </html>
