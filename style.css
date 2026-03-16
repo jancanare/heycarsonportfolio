@@ -7,7 +7,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Segoe UI', system-ui, sans-serif;
     margin: 0;
     line-height: 1.6;
     color: var(--dark);
@@ -41,7 +41,7 @@ nav a { color: white; text-decoration: none; font-size: 0.9rem; }
 
 /* Hero */
 #hero {
-    height: 50vh;
+    height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -51,29 +51,31 @@ nav a { color: white; text-decoration: none; font-size: 0.9rem; }
     padding: 0 20px;
 }
 
-.subtext { color: var(--grey); max-width: 600px; }
+#hero h1 { font-size: 3rem; margin-bottom: 10px; }
 
-/* Logic Lab (Code Block) */
-#logic-lab { padding: 60px 5%; background: #f9fafb; text-align: center; }
+.hero-cta { margin-top: 30px; }
 
-.code-container {
-    background: #282c34;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    max-width: 700px;
-    margin: 20px auto;
-    text-align: left;
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
 }
 
-.code-header { background: #21252b; padding: 10px 15px; display: flex; align-items: center; }
-.dot { height: 12px; width: 12px; border-radius: 50%; margin-right: 8px; }
-.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
-.file-name { color: #abb2bf; font-size: 0.8rem; margin-left: 10px; font-family: monospace; }
-pre { margin: 0; padding: 20px; color: #98c379; overflow-x: auto; }
+.btn:hover {
+    background: #005e46;
+    transform: translateY(-2px);
+}
+
+/* Sections */
+#vault, #logic-lab, #mern-journey { padding: 80px 5%; }
+
+.subtext-center { text-align: center; color: var(--grey); margin-bottom: 40px; }
 
 /* Project Cards */
-#projects { padding: 60px 5%; }
 .project-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -84,14 +86,19 @@ pre { margin: 0; padding: 20px; color: #98c379; overflow-x: auto; }
     position: relative;
     background: var(--white);
     border: 1px solid #e1e3e5;
-    padding: 35px 20px 20px;
+    padding: 40px 25px 25px;
     border-radius: 12px;
+    transition: box-shadow 0.3s;
+}
+
+.project-item:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
 .status-tag {
     position: absolute;
     top: -12px; left: 20px;
-    background: var(--dark);
+    background: var(--primary);
     color: white;
     padding: 4px 12px;
     font-size: 0.7rem;
@@ -107,11 +114,25 @@ pre { margin: 0; padding: 20px; color: #98c379; overflow-x: auto; }
     border-radius: 4px;
     font-size: 0.75rem;
     margin-right: 5px;
-    margin-top: 10px;
+    margin-top: 15px;
 }
 
+/* Code Container */
+.code-container {
+    background: #282c34;
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.code-header { background: #21252b; padding: 10px 15px; display: flex; align-items: center; }
+.dot { height: 12px; width: 12px; border-radius: 50%; margin-right: 8px; }
+.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+.file-name { color: #abb2bf; font-size: 0.8rem; margin-left: 10px; font-family: monospace; }
+pre { margin: 0; padding: 25px; color: #98c379; overflow-x: auto; font-size: 0.9rem; }
+
 /* Roadmap */
-#mern-journey { padding: 80px 5%; }
 .journey-container { max-width: 800px; margin: 0 auto; }
 .roadmap { position: relative; border-left: 3px solid #e1e3e5; padding-left: 30px; margin-left: 20px; }
 .step { position: relative; margin-bottom: 40px; }
@@ -125,4 +146,4 @@ pre { margin: 0; padding: 20px; color: #98c379; overflow-x: auto; }
 .step.active .step-icon { border-color: var(--primary); background: var(--primary); color: white; }
 .step.completed .step-icon { border-color: var(--primary); color: var(--primary); }
 
-footer { text-align: center; padding: 40px; background: var(--dark); color: white; }
+footer { text-align: center; padding: 60px; background: var(--dark); color: white; }
